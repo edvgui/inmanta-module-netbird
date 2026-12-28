@@ -2,6 +2,7 @@
 
 ## v0.3.1 - ?
 
+- Extend version constraints on inmanta-core and inmanta-module-std
 
 ## v0.3.0 - 2026-11-16
 

@@ -1165,7 +1165,7 @@ class NameserverGroupHandler(HandlerABC[NameserverGroupResource]):
         resource: NameserverGroupResource,
     ) -> None:
         # The update replaces the whole group and validates it as a whole: it needs the
-        # name, one to three nameservers, at least one distribution group and either
+        # name, at least one nameserver, at least one distribution group and either
         # the primary flag or a domain, whatever it is that changed.  The body
         # calculate_diff merged is the complete object.
         process_netbird_response(

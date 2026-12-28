@@ -203,13 +203,13 @@ Two hooks to override:
   and a peer or group id the account doesn't know is accepted silently, so nothing but the
   target identifies a router.
 - `POST`/`PUT /api/dns/nameservers` take the same keys and validate the whole group on
-  every call: **one to three** nameservers, at least one distribution group, and either
+  every call: **at least one** nameserver, at least one distribution group, and either
   `primary` or a non-empty `domains`, never both and never neither, and it refuses a
-  primary group with `search_domains_enabled` rather than dropping it.  The count error
-  reads "the list of nameservers should be 1 or 3" but two are accepted — only 0 and
-  more than 3 are refused.  Every nameserver needs `ip`, `ns_type` (`udp` is the only
-  value) **and** `port` — one missing either is "invalid ns servers format", so the
-  handler completes an entry the model only named with `udp`/`53`.
+  primary group with `search_domains_enabled` rather than dropping it.  Before
+  netbird 0.86.0 more than three nameservers were refused too.  Every nameserver needs
+  `ip`, `ns_type` (`udp` is the only value) **and** `port` — one missing either is
+  "invalid ns servers format", so the handler completes an entry the model only named
+  with `udp`/`53`.
 - `PUT /api/dns/nameservers/{id}` **replaces**: a key left out is written as its zero
   value, and an emptied `domains` comes back as json `null`.  `enabled` is not defaulted
   to true on a create either: a group the model says nothing about is created disabled.
