@@ -317,11 +317,10 @@ def test_a_group_the_api_rejects_fails_the_deploy(
     """
     all_group = group_id(netbird, DEFAULT_GROUP)
 
-    # A group holds one to three nameservers.  The api says "the list of nameservers
-    # should be 1 or 3" and takes two all the same, four is what it refuses.
+    # A group needs at least one nameserver.
     compile_model(
         nameserver_group_model(
-            nameservers=[QUAD9, CLOUDFLARE, GOOGLE, {"ip": "8.8.4.4"}],
+            nameservers=[],
             groups=[all_group],
             primary=True,
         )

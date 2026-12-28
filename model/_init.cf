@@ -419,10 +419,10 @@ entity Nameserver extends files::json::SerializableEntity:
     entry of that list, keyed by its ip address: the model manages the servers it
     names, and the api keeps the ones it doesn't.
 
-    The api takes one to three dns servers in a group and rejects any other number of
-    them, and it queries them in the order it holds them.  That order is not managed:
-    the desired state addresses each server by its ip address, so the model has no way
-    to express one.
+    The api rejects a group without any dns server, and before netbird 0.86.0 one with
+    more than three of them.  It queries them in the order it holds them.  That order is
+    not managed: the desired state addresses each server by its ip address, so the model
+    has no way to express one.
 
     :attr ip: The address of the dns server, which is what identifies it within its
         group.
@@ -459,8 +459,9 @@ entity NameserverGroup extends JsonObjectABC:
     group keeps whatever value the account holds for it.  The api does validate the
     group as a whole on every write though, and this module does not repeat its rules:
     a group it refuses is reported as a failed deploy, with the reason it gave.  It
-    wants one to three nameservers, at least one distribution group, and either the
-    primary flag or a domain, never both and never neither.
+    wants at least one nameserver (and at most three before netbird 0.86.0), at least
+    one distribution group, and either the primary flag or a domain, never both and
+    never neither.
 
     :attr name: The name of the nameserver group, which is what identifies it.
     :attr description: A description of the nameserver group.
