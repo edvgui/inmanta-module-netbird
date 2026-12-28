@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.2 - ?
+
+
 ## v0.3.1 - 2026-12-29
 
 - Extend version constraints on inmanta-core and inmanta-module-std
